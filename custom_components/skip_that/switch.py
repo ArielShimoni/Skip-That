@@ -5,11 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
-from homeassistant.const import EVENT_STATE_CHANGED
+from homeassistant.const import EVENT_STATE_CHANGED, STATE_ON
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.event import async_track_state_change_event
 
 from . import SkipConfigEntry
 from .const import (
@@ -90,6 +91,18 @@ class SkipNextRunSwitch(SwitchEntity):
         self.entity_id = f"switch.skip_that_{object_id}"
 
     @property
+    def available(self) -> bool:
+        """Unavailable while the automation is off, unless our own skip is pending.
+
+        A pending skip keeps the automation off on purpose, so the switch must
+        stay usable then (to cancel the skip).
+        """
+        if self._manager.is_armed(self._automation_id):
+            return True
+        state = self.hass.states.get(self._automation_id)
+        return state is not None and state.state == STATE_ON
+
+    @property
     def is_on(self) -> bool:
         return self._manager.is_armed(self._automation_id)
 
@@ -120,6 +133,26 @@ class SkipNextRunSwitch(SwitchEntity):
                 er.EVENT_ENTITY_REGISTRY_UPDATED, self._registry_updated
             )
         )
+        self._track_automation()
+        self.async_on_remove(self._untrack_automation)
+
+    @callback
+    def _track_automation(self) -> None:
+        """Refresh availability whenever the automation turns on or off."""
+        self._untrack_automation()
+        self._unsub_automation = async_track_state_change_event(
+            self.hass, [self._automation_id], self._automation_changed
+        )
+
+    @callback
+    def _untrack_automation(self) -> None:
+        if unsub := getattr(self, "_unsub_automation", None):
+            unsub()
+            self._unsub_automation = None
+
+    @callback
+    def _automation_changed(self, event: Event) -> None:
+        self.async_write_ha_state()
 
     @callback
     def _registry_updated(self, event: Event) -> None:
@@ -127,6 +160,7 @@ class SkipNextRunSwitch(SwitchEntity):
         if event.data.get("action") == "update":
             if event.data.get("old_entity_id") == self._automation_id:
                 self._automation_id = event.data["entity_id"]
+                self._track_automation()
                 self.async_write_ha_state()
         elif (
             event.data.get("action") == "remove"
