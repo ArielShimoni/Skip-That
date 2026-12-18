@@ -22,7 +22,7 @@
 
 ## התקנה (HACS)
 
-1. ב-HACS: תפריט ⋮ ← **מאגרים מותאמים אישית** (Custom repositories) ← מוסיפים את `https://github.com/Ariel14ss14/Skip-That` עם הקטגוריה **Integration**.
+1. ב-HACS: תפריט ⋮ ← **מאגרים מותאמים אישית** (Custom repositories) ← מוסיפים את `https://github.com/ArielShimoni/Skip-That` עם הקטגוריה **Integration**.
 2. מחפשים **Skip That** ומתקינים.
 3. מפעילים מחדש את Home Assistant.
 4. הגדרות ← מכשירים ושירותים ← **הוספת אינטגרציה** ← *Skip That*.

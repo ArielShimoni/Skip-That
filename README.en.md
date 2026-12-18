@@ -20,7 +20,7 @@ and the day after it runs as usual. No need to remember to turn it back on.
 
 ## Installation (HACS)
 
-1. In HACS: ⋮ menu → **Custom repositories** → add `https://github.com/Ariel14ss14/Skip-That` with the category **Integration**.
+1. In HACS: ⋮ menu → **Custom repositories** → add `https://github.com/ArielShimoni/Skip-That` with the category **Integration**.
 2. Search for **Skip That** and install it.
 3. Restart Home Assistant.
 4. Settings → Devices & services → **Add integration** → *Skip That*.
