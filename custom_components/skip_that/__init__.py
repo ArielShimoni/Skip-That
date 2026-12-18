@@ -2,22 +2,39 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import voluptuous as vol
 
+from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_ENTITY_ID, Platform
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.start import async_at_started
+from homeassistant.helpers.typing import ConfigType
 
-from .const import DOMAIN, SERVICE_CANCEL, SERVICE_SKIP
+from .const import DOMAIN, ICONS_URL, ICONS_VERSION, SERVICE_CANCEL, SERVICE_SKIP
 from .manager import SkipManager
 
 PLATFORMS: list[Platform] = [Platform.SWITCH]
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 SERVICE_SCHEMA = vol.Schema({vol.Required(ATTR_ENTITY_ID): cv.entity_ids})
 
 type SkipConfigEntry = ConfigEntry[SkipManager]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Serve the "skipthat:" icon set to the frontend."""
+    icons_js = Path(__file__).parent / "frontend" / "skip-that-icons.js"
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(ICONS_URL, str(icons_js), True)]
+    )
+    add_extra_js_url(hass, f"{ICONS_URL}?v={ICONS_VERSION}")
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SkipConfigEntry) -> bool:

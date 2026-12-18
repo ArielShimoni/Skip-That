@@ -12,7 +12,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import SkipConfigEntry
-from .const import ATTR_ARMED_AT, ATTR_AUTOMATION, DOMAIN, SIGNAL_UPDATE
+from .const import ATTR_ARMED_AT, ATTR_AUTOMATION, DOMAIN, SIGNAL_UPDATE, SWITCH_ICON
 from .manager import AUTOMATION_DOMAIN, SkipManager
 
 
@@ -60,6 +60,7 @@ class SkipNextRunSwitch(SwitchEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "skip_that"
     _attr_should_poll = False
+    _attr_icon = SWITCH_ICON
 
     def __init__(
         self,

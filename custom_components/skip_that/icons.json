@@ -1,14 +1,4 @@
 {
-  "entity": {
-    "switch": {
-      "skip_that": {
-        "default": "mdi:skip-next-circle-outline",
-        "state": {
-          "on": "mdi:skip-next-circle"
-        }
-      }
-    }
-  },
   "services": {
     "skip": {
       "service": "mdi:skip-next"

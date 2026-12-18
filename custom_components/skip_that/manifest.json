@@ -1,14 +1,20 @@
 {
   "domain": "skip_that",
   "name": "Skip That",
-  "codeowners": ["@ArielShimoni"],
+  "codeowners": [
+    "@ArielShimoni"
+  ],
   "config_flow": true,
-  "dependencies": ["automation"],
+  "dependencies": [
+    "automation",
+    "frontend",
+    "http"
+  ],
   "documentation": "https://github.com/ArielShimoni/Skip-That",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/ArielShimoni/Skip-That/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.1.3"
+  "version": "1.2.0"
 }

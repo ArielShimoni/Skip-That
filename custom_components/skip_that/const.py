@@ -14,3 +14,8 @@ ATTR_ARMED_AT = "armed_at"
 ATTR_AUTOMATION = "automation"
 
 SIGNAL_UPDATE = f"{DOMAIN}_update"
+
+# Custom icon set (frontend/skip-that-icons.js), used as "skipthat:skip".
+ICONS_URL = f"/{DOMAIN}/skip-that-icons.js"
+ICONS_VERSION = "1.2.0"
+SWITCH_ICON = "skipthat:skip"
