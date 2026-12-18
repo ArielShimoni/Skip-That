@@ -1,44 +1,52 @@
+<div dir="rtl">
+
 # Skip Next Run — דלג על ההפעלה הבאה
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 
-A Home Assistant integration that lets you **skip the next run of any automation, once**.
-Tomorrow's 08:00 wake-up routine isn't needed? Flip the switch — tomorrow it won't run,
-and the day after it runs as usual. No need to remember to turn it back on.
+אינטגרציה ל-Home Assistant שמאפשרת **לדלג פעם אחת על ההפעלה הקרובה של כל אוטומציה**.
+לא צריך מחר את שגרת ההשכמה של 08:00? מדליקים את המתג — מחר היא לא תרוץ,
+ומחרתיים היא תרוץ כרגיל. לא צריך לזכור להפעיל אותה מחדש.
 
-אינטגרציה ל-Home Assistant שמאפשרת **לדלג פעם אחת על ההפעלה הקרובה של אוטומציה**.
-לוחצים על המתג — ההפעלה הבאה לא תקרה, ומההפעלה שאחריה הכל חוזר לרגיל אוטומטית.
+## יכולות
 
-## Features
+- לכל אוטומציה (כולל אוטומציות חדשות) נוצר אוטומטית מתג בשם `switch.skip_next_run_<automation>`.
+- **מתג דלוק** = ההפעלה הבאה תדולג. אחרי שהדילוג מתבצע, המתג נכבה מעצמו.
+- עובד עם כל סוג טריגר (שעה, זריחה ושקיעה, שינוי מצב, תבנית ועוד), כי הוא מאזין לטריגרים של האוטומציה עצמה.
+- הדילוג נשמר גם אחרי הפעלה מחדש של Home Assistant.
+- הדלקה ידנית של האוטומציה מבטלת את הדילוג.
+- פעולות `skip_next_run.skip` ו-`skip_next_run.cancel` לשימוש בסקריפטים, בעוזרים קוליים ובאוטומציות אחרות.
+- האירוע `skip_next_run_skipped` נשלח בכל פעם שהפעלה דולגה.
+- ממשק בעברית ובאנגלית.
 
-- A switch `switch.skip_next_run_<automation>` is created automatically for **every automation** (including new ones).
-- **On** = the next run will be skipped. After the skip happens the switch turns itself off.
-- Works with any trigger type (time, sun, state, template…), because it listens to the automation's own triggers.
-- Survives Home Assistant restarts.
-- Turning the automation back on manually cancels the skip.
-- Actions `skip_next_run.skip` / `skip_next_run.cancel` for use in scripts, voice assistants and other automations.
-- Event `skip_next_run_skipped` fires whenever a run was skipped.
-- English and Hebrew UI.
+## התקנה (HACS)
 
-## Installation (HACS)
+1. ב-HACS: תפריט ⋮ ← **מאגרים מותאמים אישית** (Custom repositories) ← מוסיפים את `https://github.com/Ariel14ss14/Skip-That` עם הקטגוריה **Integration**.
+2. מחפשים **Skip Next Run** ומתקינים.
+3. מפעילים מחדש את Home Assistant.
+4. הגדרות ← מכשירים ושירותים ← **הוספת אינטגרציה** ← *Skip Next Run*.
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/Ariel14ss14/Skip-That`, category **Integration**.
-2. Search for **Skip Next Run** and install it.
-3. Restart Home Assistant.
-4. Settings → Devices & services → **Add integration** → *Skip Next Run*.
+### התקנה ידנית
 
-### Manual
-Copy `custom_components/skip_next_run` into your `config/custom_components/` folder and restart.
+מעתיקים את התיקייה `custom_components/skip_next_run` לתוך התיקייה `config/custom_components/` ומפעילים מחדש את Home Assistant.
 
-## Usage
+## שימוש
 
-### Dashboard button
+### כפתור בדשבורד
+
+</div>
+
 ```yaml
 type: tile
 entity: switch.skip_next_run_morning_routine
 ```
 
-Several automations at once (e.g. all the 08:00 ones):
+<div dir="rtl">
+
+כמה אוטומציות בלחיצה אחת (למשל כל האוטומציות של 08:00):
+
+</div>
+
 ```yaml
 type: button
 name: דלג על הבוקר של מחר
@@ -53,23 +61,34 @@ tap_action:
       - automation.morning_blinds
 ```
 
-### Action
+<div dir="rtl">
+
+### פעולה (Action)
+
+</div>
+
 ```yaml
 action: skip_next_run.skip
 data:
   entity_id: automation.morning_routine
 ```
 
-## How it works
+<div dir="rtl">
 
-When a skip is armed the integration attaches a private copy of the automation's triggers
-and turns the automation off (runs already in progress are not stopped). The first time
-one of those triggers fires, the run is swallowed and the automation is turned back on.
+## איך זה עובד
 
-Notes:
-- The *next trigger* is skipped, even if the automation's conditions would have stopped that run anyway.
-- If Home Assistant is down at the moment the trigger would fire, the skip stays pending for the following trigger.
-- While a skip is pending the automation shows as *off* — that is expected.
+כשמפעילים דילוג, האינטגרציה מצמידה עותק פרטי של הטריגרים של האוטומציה
+ומכבה את האוטומציה (הרצות שכבר באמצע לא נעצרות). בפעם הראשונה שאחד הטריגרים האלה
+מופעל, ההפעלה "נבלעת", ושתי שניות אחר כך האוטומציה מודלקת מחדש.
 
-## License
+הערות:
+
+- מדלגים על *הטריגר הבא*, גם אם התנאים של האוטומציה היו עוצרים את ההפעלה הזו בכל מקרה.
+- אם Home Assistant כבוי בדיוק בזמן שהטריגר היה אמור לפעול, הדילוג נשאר ממתין לטריגר שאחריו.
+- כל עוד יש דילוג ממתין, האוטומציה מוצגת *כבויה* — זה בכוונה.
+
+## רישיון
+
 MIT
+
+</div>
