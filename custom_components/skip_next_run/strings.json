@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skip Next Run",
+        "description": "Adds a \"Skip next run\" switch for every automation."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "skip_next_run": {
+        "name": "Skip next run: {automation}",
+        "state_attributes": {
+          "automation": { "name": "Automation" },
+          "armed_at": { "name": "Armed at" }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_automation": {
+      "message": "{entity_id} is not an existing automation."
+    },
+    "automation_off": {
+      "message": "{entity_id} is turned off, so there is no next run to skip."
+    }
+  },
+  "services": {
+    "skip": {
+      "name": "Skip next run",
+      "description": "Skip the next run of the selected automations, once.",
+      "fields": {
+        "entity_id": {
+          "name": "Automations",
+          "description": "The automations whose next run should be skipped."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Cancel skip",
+      "description": "Cancel a pending skip and turn the automations back on.",
+      "fields": {
+        "entity_id": {
+          "name": "Automations",
+          "description": "The automations whose skip should be cancelled."
+        }
+      }
+    }
+  }
+}

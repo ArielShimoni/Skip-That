@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "switch": {
+      "skip_next_run": {
+        "default": "mdi:skip-next-circle-outline",
+        "state": {
+          "on": "mdi:skip-next-circle"
+        }
+      }
+    }
+  },
+  "services": {
+    "skip": {
+      "service": "mdi:skip-next"
+    },
+    "cancel": {
+      "service": "mdi:undo"
+    }
+  }
+}

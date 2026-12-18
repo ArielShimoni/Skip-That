@@ -1,0 +1,17 @@
+skip:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: automation
+          multiple: true
+
+cancel:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: automation
+          multiple: true

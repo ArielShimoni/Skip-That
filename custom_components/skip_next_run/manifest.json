@@ -1,0 +1,14 @@
+{
+  "domain": "skip_next_run",
+  "name": "Skip Next Run",
+  "codeowners": ["@Ariel14ss14"],
+  "config_flow": true,
+  "dependencies": ["automation"],
+  "documentation": "https://github.com/Ariel14ss14/Skip-That",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Ariel14ss14/Skip-That/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

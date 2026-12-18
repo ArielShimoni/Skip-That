@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "דלג על ההפעלה הבאה",
+        "description": "מוסיף מתג \"דלג על ההפעלה הבאה\" לכל אוטומציה."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "כבר מוגדר."
+    }
+  },
+  "entity": {
+    "switch": {
+      "skip_next_run": {
+        "name": "דלג על ההפעלה הבאה: {automation}",
+        "state_attributes": {
+          "automation": { "name": "אוטומציה" },
+          "armed_at": { "name": "הופעל ב" }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_automation": {
+      "message": "{entity_id} אינה אוטומציה קיימת."
+    },
+    "automation_off": {
+      "message": "{entity_id} כבויה, אין הפעלה הבאה לדלג עליה."
+    }
+  },
+  "services": {
+    "skip": {
+      "name": "דלג על ההפעלה הבאה",
+      "description": "מדלג פעם אחת על ההפעלה הקרובה של האוטומציות שנבחרו.",
+      "fields": {
+        "entity_id": {
+          "name": "אוטומציות",
+          "description": "האוטומציות שעל ההפעלה הבאה שלהן ידלגו."
+        }
+      }
+    },
+    "cancel": {
+      "name": "בטל דילוג",
+      "description": "מבטל דילוג ממתין ומחזיר את האוטומציות לפעולה.",
+      "fields": {
+        "entity_id": {
+          "name": "אוטומציות",
+          "description": "האוטומציות שהדילוג שלהן יבוטל."
+        }
+      }
+    }
+  }
+}

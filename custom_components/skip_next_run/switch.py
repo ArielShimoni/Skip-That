@@ -1,0 +1,127 @@
+"""One "skip next run" switch per automation."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.components.switch import SwitchEntity
+from homeassistant.const import EVENT_STATE_CHANGED
+from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from . import SkipConfigEntry
+from .const import ATTR_ARMED_AT, ATTR_AUTOMATION, DOMAIN, SIGNAL_UPDATE
+from .manager import AUTOMATION_DOMAIN, SkipManager
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: SkipConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    """Create a switch for every automation, now and when new ones appear."""
+    manager = entry.runtime_data
+    known: set[str] = set()
+
+    @callback
+    def _add(entity_ids: list[str]) -> None:
+        registry = er.async_get(hass)
+        new: list[SkipNextRunSwitch] = []
+        for entity_id in entity_ids:
+            reg_entry = registry.async_get(entity_id)
+            key = reg_entry.id if reg_entry else entity_id
+            if key in known:
+                continue
+            known.add(key)
+            new.append(SkipNextRunSwitch(hass, manager, entity_id, reg_entry))
+        if new:
+            async_add_entities(new)
+
+    _add(hass.states.async_entity_ids(AUTOMATION_DOMAIN))
+
+    @callback
+    def _state_changed(event: Event) -> None:
+        entity_id: str = event.data.get("entity_id", "")
+        if (
+            entity_id.startswith(f"{AUTOMATION_DOMAIN}.")
+            and event.data.get("old_state") is None
+            and event.data.get("new_state") is not None
+        ):
+            _add([entity_id])
+
+    entry.async_on_unload(hass.bus.async_listen(EVENT_STATE_CHANGED, _state_changed))
+
+
+class SkipNextRunSwitch(SwitchEntity):
+    """On = the next run of the automation will be skipped."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "skip_next_run"
+    _attr_should_poll = False
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        manager: SkipManager,
+        automation_id: str,
+        reg_entry: er.RegistryEntry | None,
+    ) -> None:
+        self._manager = manager
+        self._automation_id = automation_id
+
+        state = hass.states.get(automation_id)
+        friendly = (
+            state.attributes.get("friendly_name") if state else None
+        ) or automation_id
+        self._attr_translation_placeholders = {"automation": friendly}
+
+        base = reg_entry.unique_id if reg_entry else automation_id
+        self._attr_unique_id = f"{DOMAIN}_{base}"
+        object_id = automation_id.split(".", 1)[1]
+        self.entity_id = f"switch.skip_next_run_{object_id}"
+
+    @property
+    def is_on(self) -> bool:
+        return self._manager.is_armed(self._automation_id)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {
+            ATTR_AUTOMATION: self._automation_id,
+            ATTR_ARMED_AT: self._manager.armed_at(self._automation_id),
+        }
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._manager.async_arm(self._automation_id)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._manager.async_cancel(self._automation_id)
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(
+            async_dispatcher_connect(self.hass, SIGNAL_UPDATE, self.async_write_ha_state)
+        )
+        self.async_on_remove(
+            self.hass.bus.async_listen(
+                er.EVENT_ENTITY_REGISTRY_UPDATED, self._registry_updated
+            )
+        )
+
+    @callback
+    def _registry_updated(self, event: Event) -> None:
+        """Follow renames and removal of the automation."""
+        if event.data.get("action") == "update":
+            if event.data.get("old_entity_id") == self._automation_id:
+                self._automation_id = event.data["entity_id"]
+                self.async_write_ha_state()
+        elif (
+            event.data.get("action") == "remove"
+            and event.data.get("entity_id") == self._automation_id
+        ):
+            registry = er.async_get(self.hass)
+            if self.registry_entry is not None:
+                registry.async_remove(self.entity_id)
+            else:
+                self.hass.async_create_task(self.async_remove(force_remove=True))
