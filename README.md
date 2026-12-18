@@ -2,7 +2,8 @@
 
 # Skip Next Run — דלג על ההפעלה הבאה
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![English](https://img.shields.io/badge/README-English-41BDF5.svg)](README.en.md)
 
 אינטגרציה ל-Home Assistant שמאפשרת **לדלג פעם אחת על ההפעלה הקרובה של כל אוטומציה**.
 לא צריך מחר את שגרת ההשכמה של 08:00? מדליקים את המתג — מחר היא לא תרוץ,
