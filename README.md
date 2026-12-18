@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# Skip Next Run — דלג על ההפעלה הבאה
+# Skip That — דלג על ההפעלה הבאה
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 [![English](https://img.shields.io/badge/README-English-41BDF5.svg)](README.en.md)
@@ -11,25 +11,25 @@
 
 ## יכולות
 
-- לכל אוטומציה (כולל אוטומציות חדשות) נוצר אוטומטית מתג בשם `switch.skip_next_run_<automation>`.
+- לכל אוטומציה (כולל אוטומציות חדשות) נוצר אוטומטית מתג בשם `switch.skip_that_<automation>`.
 - **מתג דלוק** = ההפעלה הבאה תדולג. אחרי שהדילוג מתבצע, המתג נכבה מעצמו.
 - עובד עם כל סוג טריגר (שעה, זריחה ושקיעה, שינוי מצב, תבנית ועוד), כי הוא מאזין לטריגרים של האוטומציה עצמה.
 - הדילוג נשמר גם אחרי הפעלה מחדש של Home Assistant.
 - הדלקה ידנית של האוטומציה מבטלת את הדילוג.
-- פעולות `skip_next_run.skip` ו-`skip_next_run.cancel` לשימוש בסקריפטים, בעוזרים קוליים ובאוטומציות אחרות.
-- האירוע `skip_next_run_skipped` נשלח בכל פעם שהפעלה דולגה.
+- פעולות `skip_that.skip` ו-`skip_that.cancel` לשימוש בסקריפטים, בעוזרים קוליים ובאוטומציות אחרות.
+- האירוע `skip_that_skipped` נשלח בכל פעם שהפעלה דולגה.
 - ממשק בעברית ובאנגלית.
 
 ## התקנה (HACS)
 
 1. ב-HACS: תפריט ⋮ ← **מאגרים מותאמים אישית** (Custom repositories) ← מוסיפים את `https://github.com/Ariel14ss14/Skip-That` עם הקטגוריה **Integration**.
-2. מחפשים **Skip Next Run** ומתקינים.
+2. מחפשים **Skip That** ומתקינים.
 3. מפעילים מחדש את Home Assistant.
-4. הגדרות ← מכשירים ושירותים ← **הוספת אינטגרציה** ← *Skip Next Run*.
+4. הגדרות ← מכשירים ושירותים ← **הוספת אינטגרציה** ← *Skip That*.
 
 ### התקנה ידנית
 
-מעתיקים את התיקייה `custom_components/skip_next_run` לתוך התיקייה `config/custom_components/` ומפעילים מחדש את Home Assistant.
+מעתיקים את התיקייה `custom_components/skip_that` לתוך התיקייה `config/custom_components/` ומפעילים מחדש את Home Assistant.
 
 ## שימוש
 
@@ -39,7 +39,7 @@
 
 ```yaml
 type: tile
-entity: switch.skip_next_run_morning_routine
+entity: switch.skip_that_morning_routine
 ```
 
 <div dir="rtl">
@@ -54,7 +54,7 @@ name: דלג על הבוקר של מחר
 icon: mdi:skip-next
 tap_action:
   action: perform-action
-  perform_action: skip_next_run.skip
+  perform_action: skip_that.skip
   data:
     entity_id:
       - automation.morning_lights
@@ -69,7 +69,7 @@ tap_action:
 </div>
 
 ```yaml
-action: skip_next_run.skip
+action: skip_that.skip
 data:
   entity_id: automation.morning_routine
 ```

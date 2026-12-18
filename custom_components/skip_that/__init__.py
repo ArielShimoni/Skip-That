@@ -1,4 +1,4 @@
-"""Skip Next Run: skip the upcoming run of an automation, once."""
+"""Skip That: skip the upcoming run of an automation, once."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ type SkipConfigEntry = ConfigEntry[SkipManager]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SkipConfigEntry) -> bool:
-    """Set up Skip Next Run from a config entry."""
+    """Set up Skip That from a config entry."""
     manager = SkipManager(hass)
     await manager.async_load()
     entry.runtime_data = manager

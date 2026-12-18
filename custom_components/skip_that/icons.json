@@ -1,7 +1,7 @@
 {
   "entity": {
     "switch": {
-      "skip_next_run": {
+      "skip_that": {
         "default": "mdi:skip-next-circle-outline",
         "state": {
           "on": "mdi:skip-next-circle"

@@ -1,4 +1,4 @@
-# Skip Next Run
+# Skip That
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 [![עברית](https://img.shields.io/badge/README-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-0038B8.svg)](README.md)
@@ -9,25 +9,25 @@ and the day after it runs as usual. No need to remember to turn it back on.
 
 ## Features
 
-- A switch named `switch.skip_next_run_<automation>` is created automatically for **every automation**, including new ones.
+- A switch named `switch.skip_that_<automation>` is created automatically for **every automation**, including new ones.
 - **Switch on** = the next run will be skipped. Once the skip happens, the switch turns itself off.
 - Works with any trigger type (time, sunrise and sunset, state change, template and more), because it listens to the automation's own triggers.
 - A pending skip survives Home Assistant restarts.
 - Turning the automation back on manually cancels the skip.
-- Actions `skip_next_run.skip` and `skip_next_run.cancel` for use in scripts, voice assistants and other automations.
-- The event `skip_next_run_skipped` fires every time a run is skipped.
+- Actions `skip_that.skip` and `skip_that.cancel` for use in scripts, voice assistants and other automations.
+- The event `skip_that_skipped` fires every time a run is skipped.
 - English and Hebrew UI.
 
 ## Installation (HACS)
 
 1. In HACS: ⋮ menu → **Custom repositories** → add `https://github.com/Ariel14ss14/Skip-That` with the category **Integration**.
-2. Search for **Skip Next Run** and install it.
+2. Search for **Skip That** and install it.
 3. Restart Home Assistant.
-4. Settings → Devices & services → **Add integration** → *Skip Next Run*.
+4. Settings → Devices & services → **Add integration** → *Skip That*.
 
 ### Manual installation
 
-Copy the `custom_components/skip_next_run` folder into your `config/custom_components/` folder and restart Home Assistant.
+Copy the `custom_components/skip_that` folder into your `config/custom_components/` folder and restart Home Assistant.
 
 ## Usage
 
@@ -35,7 +35,7 @@ Copy the `custom_components/skip_next_run` folder into your `config/custom_compo
 
 ```yaml
 type: tile
-entity: switch.skip_next_run_morning_routine
+entity: switch.skip_that_morning_routine
 ```
 
 Several automations with one tap (for example all the 08:00 ones):
@@ -46,7 +46,7 @@ name: Skip tomorrow morning
 icon: mdi:skip-next
 tap_action:
   action: perform-action
-  perform_action: skip_next_run.skip
+  perform_action: skip_that.skip
   data:
     entity_id:
       - automation.morning_lights
@@ -57,7 +57,7 @@ tap_action:
 ### Action
 
 ```yaml
-action: skip_next_run.skip
+action: skip_that.skip
 data:
   entity_id: automation.morning_routine
 ```

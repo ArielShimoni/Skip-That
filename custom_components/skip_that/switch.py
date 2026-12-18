@@ -1,4 +1,4 @@
-"""One "skip next run" switch per automation."""
+"""One "Skip That" switch per automation."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ class SkipNextRunSwitch(SwitchEntity):
     """On = the next run of the automation will be skipped."""
 
     _attr_has_entity_name = True
-    _attr_translation_key = "skip_next_run"
+    _attr_translation_key = "skip_that"
     _attr_should_poll = False
 
     def __init__(
@@ -80,7 +80,7 @@ class SkipNextRunSwitch(SwitchEntity):
         base = reg_entry.unique_id if reg_entry else automation_id
         self._attr_unique_id = f"{DOMAIN}_{base}"
         object_id = automation_id.split(".", 1)[1]
-        self.entity_id = f"switch.skip_next_run_{object_id}"
+        self.entity_id = f"switch.skip_that_{object_id}"
 
     @property
     def is_on(self) -> bool:

@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "דלג על ההפעלה הבאה",
+        "title": "Skip That",
         "description": "מוסיף מתג \"דלג על ההפעלה הבאה\" לכל אוטומציה."
       }
     },
@@ -12,7 +12,7 @@
   },
   "entity": {
     "switch": {
-      "skip_next_run": {
+      "skip_that": {
         "name": "דלג על ההפעלה הבאה: {automation}",
         "state_attributes": {
           "automation": { "name": "אוטומציה" },

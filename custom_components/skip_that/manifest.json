@@ -1,6 +1,6 @@
 {
-  "domain": "skip_next_run",
-  "name": "Skip Next Run",
+  "domain": "skip_that",
+  "name": "Skip That",
   "codeowners": ["@Ariel14ss14"],
   "config_flow": true,
   "dependencies": ["automation"],
@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/Ariel14ss14/Skip-That/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

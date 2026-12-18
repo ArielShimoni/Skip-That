@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Skip Next Run",
-        "description": "Adds a \"Skip next run\" switch for every automation."
+        "title": "Skip That",
+        "description": "Adds a \"Skip That\" switch for every automation."
       }
     },
     "abort": {
@@ -12,8 +12,8 @@
   },
   "entity": {
     "switch": {
-      "skip_next_run": {
-        "name": "Skip next run: {automation}",
+      "skip_that": {
+        "name": "Skip That: {automation}",
         "state_attributes": {
           "automation": { "name": "Automation" },
           "armed_at": { "name": "Armed at" }
@@ -31,7 +31,7 @@
   },
   "services": {
     "skip": {
-      "name": "Skip next run",
+      "name": "Skip That",
       "description": "Skip the next run of the selected automations, once.",
       "fields": {
         "entity_id": {

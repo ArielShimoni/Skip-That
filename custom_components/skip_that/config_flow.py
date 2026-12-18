@@ -1,4 +1,4 @@
-"""Config flow for Skip Next Run (no options needed)."""
+"""Config flow for Skip That (no options needed)."""
 
 from __future__ import annotations
 
@@ -20,5 +20,5 @@ class SkipNextRunConfigFlow(ConfigFlow, domain=DOMAIN):
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
         if user_input is not None:
-            return self.async_create_entry(title="Skip Next Run", data={})
+            return self.async_create_entry(title="Skip That", data={})
         return self.async_show_form(step_id="user")

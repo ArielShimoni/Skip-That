@@ -1,6 +1,6 @@
-"""Constants for Skip Next Run."""
+"""Constants for Skip That."""
 
-DOMAIN = "skip_next_run"
+DOMAIN = "skip_that"
 
 STORAGE_KEY = f"{DOMAIN}.armed"
 STORAGE_VERSION = 1
