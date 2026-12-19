@@ -1,6 +1,8 @@
 <div dir="rtl">
 
-# Skip That — דלג על ההפעלה הבאה
+<h1><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="center"> Skip That</h1>
+
+**דלג על ההפעלה הבאה**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 [![English](https://img.shields.io/badge/README-English-41BDF5.svg)](README.en.md)
