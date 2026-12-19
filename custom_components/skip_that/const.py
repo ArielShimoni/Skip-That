@@ -22,7 +22,7 @@ SWITCH_ICON = "skipthat:skip"
 
 # Management panel (frontend/skip-that-panel.js), shown in the sidebar.
 PANEL_URL = f"/{DOMAIN}/skip-that-panel.js"
-PANEL_VERSION = "1.4.2"
+PANEL_VERSION = "1.4.3"
 PANEL_PATH = "skip-that"
 PANEL_ELEMENT = "skip-that-panel"
 WS_SUBSCRIBE = f"{DOMAIN}/subscribe"

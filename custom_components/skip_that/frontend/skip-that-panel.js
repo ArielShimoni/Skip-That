@@ -327,12 +327,13 @@ class SkipThatPanel extends HTMLElement {
       status = `${t.lastRun}: ${this._ago(a.lastTriggered)}`;
       cls = "on";
     } else {
-      status = `${t.disabled} · ${t.lastRun}: ${this._ago(a.lastTriggered)}`;
+      status = `${t.lastRun}: ${this._ago(a.lastTriggered)}`;
       cls = "disabled";
     }
     const canOpen = a.configId && this._hass.user?.is_admin;
     const action = !a.armed && !a.on
-      ? `<span class="off-label" title="${esc(t.offHint)}">${esc(t.disabled)}</span>`
+      ? `<span class="btn off" role="img" title="${esc(t.offHint)}" aria-label="${esc(t.disabled)}">
+           <ha-icon icon="mdi:cancel"></ha-icon></span>`
       : a.armed
       ? `<button class="btn cancel" data-action="cancel" data-id="${esc(a.id)}" ${busy ? "disabled" : ""}
            title="${esc(t.cancelHint)}" aria-pressed="true">
@@ -344,7 +345,7 @@ class SkipThatPanel extends HTMLElement {
       <div class="row ${cls}">
         <div class="info">
           <div class="name">${esc(a.name)}</div>
-          <div class="status">${cls === "on" ? "" : `<span class="dot"></span>`}${esc(status)}</div>
+          <div class="status">${cls === "armed" ? `<span class="dot"></span>` : ""}${esc(status)}</div>
         </div>
         <div class="actions">
           ${action}
@@ -478,9 +479,9 @@ const STYLE = `
   .btn.skip { background: var(--primary-color); color: var(--text-primary-color, #fff); }
   .btn.cancel { background: var(--st-armed); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,.25); }
   .btn:disabled { background: var(--secondary-background-color); color: var(--disabled-text-color); border-color: transparent; cursor: default; }
-  .off-label {
-    font-size: 13px; color: var(--secondary-text-color); padding: 0 12px; height: 34px; line-height: 34px;
-    border: 1px dashed var(--divider-color); border-radius: 17px; cursor: help;
+  .btn.off {
+    padding: 0; width: 34px; justify-content: center; cursor: help;
+    background: var(--secondary-background-color); color: var(--disabled-text-color);
   }
   .icon-btn {
     width: 38px; height: 38px; border-radius: 50%; border: 0; background: none; color: var(--secondary-text-color);
