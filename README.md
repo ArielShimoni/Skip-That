@@ -3,7 +3,9 @@
 <h1 align="center"><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="absmiddle"> Skip That</h1>
 
 <p align="center">
+  <a href="https://github.com/ArielShimoni/Skip-That/releases/latest"><img src="https://img.shields.io/github/v/release/ArielShimoni/Skip-That?color=41BDF5" alt="Release"></a>
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://github.com/ArielShimoni/Skip-That/actions/workflows/validate.yml"><img src="https://github.com/ArielShimoni/Skip-That/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/README-English-41BDF5.svg" alt="English"></a>
 </p>
 
@@ -11,9 +13,16 @@
 לא צריך מחר את שגרת ההשכמה של 08:00? מדליקים את המתג — מחר היא לא תרוץ,
 ומחרתיים היא תרוץ כרגיל. לא צריך לזכור להפעיל אותה מחדש.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/docs/panel-he-dark.png">
+    <img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/docs/panel-he-light.png" alt="מסך הניהול של Skip That: האוטומציות מחולקות לפי קטגוריות, עם כפתור דילוג לכל אחת" width="720">
+  </picture>
+</p>
+
 ## יכולות
 
-- **מסך ניהול בתפריט הצד**: כל האוטומציות מחולקות לפי הקטגוריות שלהן, עם חיפוש, סינון (הכל, דילוג ממתין, מושבתות) וכפתור דילוג לכל אוטומציה.
+- **מסך ניהול בתפריט הצד**: כל האוטומציות מחולקות לפי הקטגוריות שלהן, עם חיפוש, סינון (הכל, דילוג ממתין, מושבתות), כפתור דילוג לכל אוטומציה, ודילוג על קטגוריה שלמה בלחיצה אחת.
 - לכל אוטומציה (כולל אוטומציות חדשות) נוצר אוטומטית מתג בשם `switch.skip_that_<automation>`.
 - **מתג דלוק** = ההפעלה הבאה תדולג. אחרי שהדילוג מתבצע, המתג נכבה מעצמו.
 - עובד עם כל סוג טריגר (שעה, זריחה ושקיעה, שינוי מצב, תבנית ועוד), כי הוא מאזין לטריגרים של האוטומציה עצמה.
@@ -25,10 +34,16 @@
 
 ## התקנה (HACS)
 
+[![פתיחת המאגר ב-HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ArielShimoni&repository=Skip-That&category=integration)
+
+הכפתור מוסיף את המאגר ל-HACS בלחיצה אחת. בלי הכפתור:
+
 1. ב-HACS: תפריט ⋮ ← **מאגרים מותאמים אישית** (Custom repositories) ← מוסיפים את `https://github.com/ArielShimoni/Skip-That` עם הקטגוריה **Integration**.
 2. מחפשים **Skip That** ומתקינים.
 3. מפעילים מחדש את Home Assistant.
 4. הגדרות ← מכשירים ושירותים ← **הוספת אינטגרציה** ← *Skip That*.
+
+[![הוספת האינטגרציה](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=skip_that)
 
 ### התקנה ידנית
 
@@ -43,7 +58,8 @@
 - כפתור **כחול** עם חץ SKIP: אפשר לדלג על ההפעלה הבאה. לחיצה מפעילה את הדילוג.
 - כפתור **כתום** ("דילוג פעיל"): ההפעלה הבאה תדולג. לחיצה מבטלת את הדילוג.
 - **מושבתת**: האוטומציה כבויה, אז אין הפעלה הבאה לדלג עליה.
-- חיפוש לפי שם, סינון לפי מצב, וקישור שפותח את האוטומציה בעורך.
+- **דלג על N** בכותרת של קטגוריה: מדלג על כל האוטומציות הפעילות שמוצגות בה. הלחיצה הראשונה מבקשת אישור, והשנייה מבצעת.
+- חיפוש לפי שם (Esc מנקה), סינון לפי מצב, וקישור שפותח את האוטומציה בעורך.
 
 ### כפתור בדשבורד
 
