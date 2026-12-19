@@ -19,7 +19,6 @@ from .const import (
     DOMAIN,
     SIGNAL_UPDATE,
     SWITCH_ICON,
-    SWITCH_ICON_ON,
 )
 from .manager import AUTOMATION_DOMAIN, SkipManager
 
@@ -68,6 +67,7 @@ class SkipNextRunSwitch(SwitchEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "skip_that"
     _attr_should_poll = False
+    _attr_icon = SWITCH_ICON
 
     def __init__(
         self,
@@ -105,11 +105,6 @@ class SkipNextRunSwitch(SwitchEntity):
     @property
     def is_on(self) -> bool:
         return self._manager.is_armed(self._automation_id)
-
-    @property
-    def icon(self) -> str:
-        """Bold icon while a skip is pending."""
-        return SWITCH_ICON_ON if self.is_on else SWITCH_ICON
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

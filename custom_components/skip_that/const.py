@@ -17,6 +17,12 @@ SIGNAL_UPDATE = f"{DOMAIN}_update"
 
 # Custom icon set (frontend/skip-that-icons.js), used as "skipthat:skip".
 ICONS_URL = f"/{DOMAIN}/skip-that-icons.js"
-ICONS_VERSION = "1.3.2"
+ICONS_VERSION = "1.4.1"
 SWITCH_ICON = "skipthat:skip"
-SWITCH_ICON_ON = "skipthat:skip-on"
+
+# Management panel (frontend/skip-that-panel.js), shown in the sidebar.
+PANEL_URL = f"/{DOMAIN}/skip-that-panel.js"
+PANEL_VERSION = "1.4.2"
+PANEL_PATH = "skip-that"
+PANEL_ELEMENT = "skip-that-panel"
+WS_SUBSCRIBE = f"{DOMAIN}/subscribe"

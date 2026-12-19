@@ -9,6 +9,7 @@ and the day after it runs as usual. No need to remember to turn it back on.
 
 ## Features
 
+- **Sidebar management panel**: every automation grouped by its category, with search, filters (all, skip pending, disabled) and a skip button for each one.
 - A switch named `switch.skip_that_<automation>` is created automatically for **every automation**, including new ones.
 - **Switch on** = the next run will be skipped. Once the skip happens, the switch turns itself off.
 - Works with any trigger type (time, sunrise and sunset, state change, template and more), because it listens to the automation's own triggers.
@@ -30,6 +31,15 @@ and the day after it runs as usual. No need to remember to turn it back on.
 Copy the `custom_components/skip_that` folder into your `config/custom_components/` folder and restart Home Assistant.
 
 ## Usage
+
+### Management panel
+
+After installation a **Skip That** item appears in the sidebar. It lists every automation grouped by the categories you gave them in Home Assistant:
+
+- A **blue** button with the SKIP arrow: the next run can be skipped. Click it to skip.
+- An **orange** button ("Skip on"): the next run will be skipped. Click it to cancel.
+- **Disabled**: the automation is off, so there is no next run to skip.
+- Search by name, filter by state, and a link that opens the automation in the editor.
 
 ### Dashboard button
 
