@@ -2,8 +2,10 @@
 
 <h1 align="center"><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="absmiddle"> Skip That</h1>
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![English](https://img.shields.io/badge/README-English-41BDF5.svg)](README.en.md)
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/README-English-41BDF5.svg" alt="English"></a>
+</p>
 
 אינטגרציה ל-Home Assistant שמאפשרת **לדלג פעם אחת על ההפעלה הקרובה של כל אוטומציה**.
 לא צריך מחר את שגרת ההשכמה של 08:00? מדליקים את המתג — מחר היא לא תרוץ,

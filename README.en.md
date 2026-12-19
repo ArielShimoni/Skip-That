@@ -1,7 +1,9 @@
 <h1 align="center"><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="absmiddle"> Skip That</h1>
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![עברית](https://img.shields.io/badge/README-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-0038B8.svg)](README.md)
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/README-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-0038B8.svg" alt="עברית"></a>
+</p>
 
 A Home Assistant integration that lets you **skip the next run of any automation, once**.
 Don't need tomorrow's 08:00 wake-up routine? Flip the switch: tomorrow it won't run,
