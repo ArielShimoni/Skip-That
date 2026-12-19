@@ -56,7 +56,7 @@ After installation a **Skip That** item appears in the sidebar. It lists every a
 - A **blue** button with the SKIP arrow: the next run can be skipped. Click it to skip.
 - An **orange** button ("Skip on"): the next run will be skipped. Click it to cancel.
 - **Disabled**: the automation is off, so there is no next run to skip.
-- **Skip N** in a category header: skips every active automation shown in it. The first click asks to confirm, the second one skips.
+- **Skip all** in a category header: skips every active automation shown in it. The first click asks to confirm, the second one skips.
 - Search by name (Esc clears it), filter by state, and a link that opens the automation in the editor.
 
 ### Dashboard button

@@ -30,9 +30,9 @@ const STRINGS = {
     offHint: "The automation is disabled, so there is no next run to skip.",
     nPending: (n) => `${n} pending`,
     nOff: (n) => `${n} disabled`,
-    skipAll: (n) => `Skip ${n}`,
+    skipAll: "Skip all",
     skipAllHint: "Skip the next run of every active automation shown in this group",
-    confirmAll: (n) => `Confirm: skip ${n}`,
+    confirmAll: "Confirm: skip all",
   },
   he: {
     search: "חיפוש אוטומציה",
@@ -63,9 +63,9 @@ const STRINGS = {
     offHint: "האוטומציה מושבתת, אז אין הפעלה הבאה לדלג עליה.",
     nPending: (n) => `${n} ממתינות`,
     nOff: (n) => `${n} מושבתות`,
-    skipAll: (n) => `דלג על ${n}`,
+    skipAll: "דלג על הכל",
     skipAllHint: "דילוג על ההפעלה הבאה של כל האוטומציות הפעילות שמוצגות בקבוצה",
-    confirmAll: (n) => `לאשר דילוג על ${n}`,
+    confirmAll: "לאשר דילוג על הכל",
   },
 };
 
@@ -413,11 +413,10 @@ class SkipThatPanel extends HTMLElement {
 
   _skipAllButton(g) {
     const t = this._t;
-    const n = this._skippable(g).length;
-    if (!n) return "";
+    if (!this._skippable(g).length) return "";
     const confirming = this._confirm === g.key;
     const busy = this._busy.has(`group:${g.key}`);
-    const label = confirming ? t.confirmAll(n) : t.skipAll(n);
+    const label = confirming ? t.confirmAll : t.skipAll;
     return `<button type="button" class="btn skip-all ${confirming ? "confirm" : ""}" data-action="skip-all"
         data-group-key="${esc(g.key)}" title="${esc(t.skipAllHint)}" aria-label="${esc(label)}"
         ${busy ? 'aria-disabled="true"' : ""}>
@@ -556,7 +555,7 @@ class SkipThatPanel extends HTMLElement {
     const ids = group ? this._skippable(group).map((a) => a.id) : [];
     if (!ids.length) return;
     if (this._confirm !== key) {
-      this.shadowRoot.querySelector("#live").textContent = t.confirmAll(ids.length);
+      this.shadowRoot.querySelector("#live").textContent = t.confirmAll;
       this._setConfirm(key);
       return;
     }
