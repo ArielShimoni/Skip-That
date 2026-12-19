@@ -1,6 +1,4 @@
-<h1><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="center"> Skip That</h1>
-
-**Skip the next run**
+<h1 align="center"><img src="https://raw.githubusercontent.com/ArielShimoni/Skip-That/main/custom_components/skip_that/brand/icon%402x.png" alt="Skip That" width="64" align="absmiddle"> Skip That</h1>
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 [![עברית](https://img.shields.io/badge/README-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-0038B8.svg)](README.md)
